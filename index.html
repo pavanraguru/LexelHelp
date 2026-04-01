@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexel — Help Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --nav-w: 248px; --sub-w: 226px; --top-h: 58px;
+  --bg: #0c0c0e;
+  --bg2: #111114;
+  --surface: #16161a;
+  --surface2: #1c1c21;
+  --surface3: #222228;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0eff4;
+  --text-2: #9897a6;
+  --text-3: #56555f;
+  --accent: #7c6af7;
+  --accent-dim: rgba(124,106,247,0.12);
+  --accent-glow: rgba(124,106,247,0.25);
+  --green: #34d399;
+  --green-dim: rgba(52,211,153,0.1);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251,191,36,0.1);
+  --red: #f87171;
+  --red-dim: rgba(248,113,113,0.1);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,0.1);
+  --code-bg: #0a0a0c;
+  --code-text: #c9c8d8;
+  --r: 10px; --r-sm: 6px; --r-lg: 14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'Sora',sans-serif;color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased;}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--top-h);background:rgba(12,12,14,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;z-index:100;padding:0 20px 0 0;}
+.logo-zone{width:var(--nav-w);flex-shrink:0;display:flex;align-items:center;gap:10px;padding:0 20px;height:100%;border-right:1px solid var(--border);}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#7c6af7,#a78bfa);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;color:#fff;font-size:17px;font-style:italic;font-weight:400;flex-shrink:0;box-shadow:0 0 20px rgba(124,106,247,0.4);}
+.logo-name{font-size:15px;font-weight:600;letter-spacing:-0.4px;color:var(--text);}
+.logo-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--accent-dim);color:var(--accent);letter-spacing:0.3px;margin-left:1px;}
+.topbar-nav{display:flex;align-items:center;gap:1px;margin-left:24px;}
+.topbar-nav a{font-size:13px;color:var(--text-2);padding:6px 12px;border-radius:7px;text-decoration:none;transition:all 0.15s;font-weight:400;letter-spacing:-0.1px;}
+.topbar-nav a:hover{background:var(--surface2);color:var(--text);}
+.topbar-nav a.active{color:var(--accent);background:var(--accent-dim);font-weight:500;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.search-trigger{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer;width:230px;transition:all 0.2s;}
+.search-trigger:hover{border-color:var(--border2);background:var(--surface2);}
+.search-trigger svg{width:13px;height:13px;color:var(--text-3);flex-shrink:0;}
+.search-trigger span{font-size:12.5px;color:var(--text-3);flex:1;}
+.search-trigger kbd{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-3);background:var(--surface2);border:1px solid var(--border2);border-radius:4px;padding:2px 5px;}
+.cta-btn{font-size:12.5px;font-weight:600;padding:7px 16px;border-radius:8px;background:var(--accent);color:#fff;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:-0.1px;box-shadow:0 0 0 0 var(--accent-glow);}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px var(--accent-glow);}
+
+/* LAYOUT */
+.layout{display:flex;height:100vh;padding-top:var(--top-h);}
+
+/* LEFT NAV */
+.left-nav{width:var(--nav-w);flex-shrink:0;height:calc(100vh - var(--top-h));overflow-y:auto;background:var(--bg2);border-right:1px solid var(--border);padding:20px 12px 40px;}
+.left-nav::-webkit-scrollbar{width:3px;}
+.left-nav::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:2px;}
+.nav-group-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);padding:8px 10px 6px;margin-top:12px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text-2);transition:all 0.12s;font-weight:400;border:none;background:none;width:100%;text-align:left;position:relative;user-select:none;letter-spacing:-0.1px;}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{background:var(--accent-dim);color:var(--accent);font-weight:500;}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:2.5px;height:16px;background:var(--accent);border-radius:0 2px 2px 0;}
+.nav-item .ni{width:15px;height:15px;flex-shrink:0;opacity:0.5;}
+.nav-item.active .ni{opacity:1;}
+.nav-item .chev{margin-left:auto;width:13px;height:13px;color:var(--text-3);transition:transform 0.2s;opacity:0.6;}
+.nav-item.active .chev{transform:rotate(90deg);color:var(--accent);opacity:1;}
+.nav-sep{height:1px;background:var(--border);margin:10px 10px;}
+
+/* SUB PANE */
+.sub-pane{width:var(--sub-w);flex-shrink:0;height:calc(100vh - var(--top-h));overflow-y:auto;background:var(--bg);border-right:1px solid var(--border);padding:20px 10px 40px;}
+.sub-pane::-webkit-scrollbar{width:3px;}
+.sub-pane::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:2px;}
+.sub-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.9px;color:var(--text-3);padding:4px 10px 12px;display:flex;align-items:center;gap:7px;}
+.sub-group{font-size:10.5px;color:var(--text-3);padding:14px 10px 5px;font-weight:500;text-transform:uppercase;letter-spacing:0.7px;}
+.sub-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--text-2);transition:all 0.12s;border:none;background:none;width:100%;text-align:left;user-select:none;letter-spacing:-0.1px;}
+.sub-item:hover{background:var(--surface2);color:var(--text);}
+.sub-item.active{background:var(--surface2);color:var(--text);font-weight:500;}
+.sub-item.active .si-dot{background:var(--accent);}
+.si-dot{width:4px;height:4px;border-radius:50%;background:var(--text-3);flex-shrink:0;transition:background 0.15s;}
+.si-badge{margin-left:auto;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600;}
+.si-badge.popular{background:var(--green-dim);color:var(--green);}
+.si-badge.pro{background:var(--accent-dim);color:var(--accent);}
+.si-badge.new{background:var(--blue-dim);color:var(--blue);}
+
+/* CONTENT */
+.content-wrap{flex:1;min-width:0;display:flex;height:calc(100vh - var(--top-h));overflow:hidden;}
+.content-main{flex:1;min-width:0;overflow-y:auto;padding:48px 56px 100px;}
+.content-main::-webkit-scrollbar{width:5px;}
+.content-main::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px;}
+.content-main::-webkit-scrollbar-track{background:transparent;}
+
+/* RIGHT TOC */
+.right-toc{width:210px;flex-shrink:0;padding:48px 24px 48px 0;overflow-y:auto;height:100%;}
+.toc-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);margin-bottom:12px;}
+.toc-link{font-size:12.5px;color:var(--text-3);padding:4px 0 4px 12px;border-left:2px solid var(--surface3);cursor:pointer;transition:all 0.15s;display:block;text-decoration:none;line-height:1.5;letter-spacing:-0.1px;}
+.toc-link:hover{color:var(--text-2);border-color:var(--border2);}
+.toc-link.active{color:var(--accent);border-color:var(--accent);font-weight:500;}
+
+/* BREADCRUMB */
+.breadcrumb{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-3);margin-bottom:28px;}
+.breadcrumb a{color:var(--text-3);text-decoration:none;transition:color 0.15s;}
+.breadcrumb a:hover{color:var(--text-2);}
+.breadcrumb .bsep{opacity:0.3;font-size:10px;}
+
+/* PAGE BADGE */
+.page-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;background:var(--accent-dim);color:var(--accent);padding:4px 10px;border-radius:6px;margin-bottom:18px;}
+.page-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+/* MARKDOWN BODY */
+.md-body{max-width:720px;animation:fadeUp 0.2s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.md-body h1{font-family:'Fraunces',serif;font-size:40px;font-weight:400;line-height:1.1;color:var(--text);margin-bottom:18px;letter-spacing:-1px;}
+.md-body .doc-lead{font-size:16px;color:var(--text-2);line-height:1.75;margin-bottom:36px;padding-bottom:32px;border-bottom:1px solid var(--border);font-weight:300;}
+.md-body h2{font-family:'Fraunces',serif;font-size:26px;font-weight:400;color:var(--text);margin:48px 0 16px;letter-spacing:-0.5px;scroll-margin-top:24px;}
+.md-body h3{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 10px;letter-spacing:-0.2px;scroll-margin-top:24px;}
+.md-body h4{font-size:11px;font-weight:600;color:var(--text-3);margin:20px 0 8px;text-transform:uppercase;letter-spacing:0.8px;}
+.md-body p{font-size:14.5px;color:var(--text-2);line-height:1.8;margin-bottom:16px;font-weight:300;}
+.md-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(124,106,247,0.4);}
+.md-body a:hover{text-decoration-color:var(--accent);}
+.md-body ul,
+.md-body ol{padding-left:22px;margin-bottom:16px;}
+.md-body li{font-size:14.5px;color:var(--text-2);line-height:1.8;margin-bottom:6px;font-weight:300;}
+.md-body ul li::marker{color:var(--accent);}
+.md-body ol li::marker{color:var(--accent);font-weight:600;}
+.md-body strong{font-weight:600;color:var(--text);}
+.md-body em{font-style:italic;color:var(--text-2);}
+.md-body hr{border:none;border-top:1px solid var(--border);margin:40px 0;}
+
+/* Inline code */
+.md-body code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surface2);border:1px solid var(--border2);padding:2px 6px;border-radius:5px;color:#a78bfa;letter-spacing:-0.3px;}
+
+/* Code blocks */
+.code-block-wrap{margin:24px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border);}
+.code-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--code-bg);border-bottom:1px solid var(--border);}
+.code-lang{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.8px;display:flex;align-items:center;gap:6px;}
+.code-lang::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0.6;}
+.code-copy{font-family:'Sora',sans-serif;font-size:11px;background:var(--surface2);border:1px solid var(--border2);color:var(--text-3);padding:4px 10px;border-radius:5px;cursor:pointer;transition:all 0.15s;}
+.code-copy:hover{border-color:var(--accent);color:var(--accent);}
+.md-body pre{margin:0;background:var(--code-bg);}
+.md-body pre code{display:block;padding:20px 22px;font-size:12.5px;color:var(--code-text);line-height:1.75;background:none;border:none;border-radius:0;overflow-x:auto;white-space:pre;letter-spacing:-0.2px;}
+
+/* Callouts */
+.md-body blockquote{border-left:none;margin:20px 0;padding:14px 18px 14px 16px;border-radius:10px;display:flex;gap:12px;align-items:flex-start;background:var(--blue-dim);border:1px solid rgba(96,165,250,0.2);}
+.md-body blockquote::before{content:'ℹ';font-size:14px;flex-shrink:0;margin-top:1px;color:var(--blue);}
+.md-body blockquote p{color:rgba(200,220,255,0.85);margin-bottom:0;font-size:13.5px;line-height:1.65;}
+.md-body blockquote.bq-warn{background:var(--amber-dim);border-color:rgba(251,191,36,0.2);}
+.md-body blockquote.bq-warn::before{content:'⚠';color:var(--amber);}
+.md-body blockquote.bq-warn p{color:rgba(255,235,180,0.85);}
+.md-body blockquote.bq-tip{background:var(--green-dim);border-color:rgba(52,211,153,0.2);}
+.md-body blockquote.bq-tip::before{content:'✦';color:var(--green);font-size:12px;}
+.md-body blockquote.bq-tip p{color:rgba(180,255,220,0.85);}
+
+/* Tables */
+.md-body table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13.5px;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.md-body th{text-align:left;padding:11px 16px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.7px;color:var(--text-3);background:var(--surface2);border-bottom:1px solid var(--border);}
+.md-body td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text-2);line-height:1.55;font-weight:300;}
+.md-body tr:last-child td{border-bottom:none;}
+.md-body tr:hover td{background:var(--surface2);}
+
+/* Prev / Next */
+.doc-nav{display:flex;gap:14px;margin-top:56px;max-width:720px;}
+.doc-nav-btn{flex:1;padding:18px 20px;border-radius:12px;border:1px solid var(--border);background:var(--surface);text-decoration:none;transition:all 0.2s;display:block;color:var(--text);}
+.doc-nav-btn:hover{border-color:var(--accent);background:var(--accent-dim);transform:translateY(-2px);}
+.doc-nav-btn .nd{font-size:10.5px;color:var(--text-3);margin-bottom:5px;font-weight:500;text-transform:uppercase;letter-spacing:0.6px;}
+.doc-nav-btn .nt{font-size:13.5px;font-weight:500;color:var(--accent);}
+.doc-nav-btn.prev .nd::before{content:'← ';}
+.doc-nav-btn.next{text-align:right;}
+.doc-nav-btn.next .nd::after{content:' →';}
+
+/* Feedback */
+.feedback{display:flex;align-items:center;gap:12px;margin-top:40px;padding:16px 20px;border-radius:12px;border:1px solid var(--border);background:var(--surface);max-width:720px;}
+.feedback span{font-size:13px;color:var(--text-2);flex:1;}
+.fb-btn{padding:7px 16px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--text-2);font-size:12.5px;cursor:pointer;transition:all 0.15s;font-family:'Sora',sans-serif;font-weight:500;}
+.fb-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim);}
+
+/* SEARCH OVERLAY */
+.search-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding-top:90px;}
+.search-overlay.open{display:flex;animation:sOvIn 0.15s ease;}
+@keyframes sOvIn{from{opacity:0;}to{opacity:1;}}
+.search-modal{width:580px;background:var(--surface);border-radius:16px;border:1px solid var(--border2);overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(124,106,247,0.1);animation:sModIn 0.18s ease;}
+@keyframes sModIn{from{opacity:0;transform:translateY(-14px) scale(0.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.s-input-wrap{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border);}
+.s-input-wrap svg{width:17px;height:17px;color:var(--text-3);flex-shrink:0;}
+#search-input{flex:1;border:none;outline:none;font-size:15px;color:var(--text);font-family:'Sora',sans-serif;background:transparent;font-weight:400;letter-spacing:-0.2px;}
+#search-input::placeholder{color:var(--text-3);}
+.s-esc{font-size:10px;color:var(--text-3);background:var(--surface2);border:1px solid var(--border2);border-radius:4px;padding:3px 7px;font-family:'JetBrains Mono',monospace;}
+.s-results{max-height:400px;overflow-y:auto;padding:8px;}
+.s-results::-webkit-scrollbar{width:3px;}
+.s-results::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:2px;}
+.s-group{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.9px;color:var(--text-3);padding:8px 12px 5px;}
+.s-result{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:9px;cursor:pointer;transition:all 0.1s;margin-bottom:2px;}
+.s-result:hover{background:var(--surface2);}
+.s-result-ico{width:34px;height:34px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;}
+.s-result-title{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:2px;letter-spacing:-0.2px;}
+.s-result-crumb{font-size:11.5px;color:var(--text-3);}
+.s-result-snippet{font-size:12.5px;color:var(--text-2);line-height:1.5;margin-top:3px;font-weight:300;}
+.s-result-snippet mark{background:none;color:var(--accent);font-weight:600;}
+.s-footer{display:flex;align-items:center;gap:14px;padding:11px 18px;border-top:1px solid var(--border);background:var(--bg2);}
+.s-hint{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-3);}
+.s-hint kbd{font-family:'JetBrains Mono',monospace;font-size:9.5px;background:var(--surface2);border:1px solid var(--border2);border-radius:3px;padding:2px 5px;color:var(--text-3);}
+.s-empty{padding:36px 20px;text-align:center;color:var(--text-3);}
+.s-empty .s-empty-ico{font-size:36px;margin-bottom:10px;}
+.s-empty p{font-size:13px;color:var(--text-3);}
+
+/* MD EDITOR FAB */
+.md-fab{position:fixed;bottom:24px;right:24px;z-index:150;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);color:var(--text-2);border:1px solid var(--border2);border-radius:10px;font-family:'Sora',sans-serif;font-size:12.5px;cursor:pointer;transition:all 0.2s;box-shadow:0 8px 30px rgba(0,0,0,0.4);font-weight:500;}
+.md-fab:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.fab-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+.md-panel{position:fixed;bottom:0;left:0;right:0;height:46vh;background:var(--code-bg);border-top:1px solid var(--border2);display:none;flex-direction:column;z-index:140;}
+.md-panel.open{display:flex;animation:panelUp 0.2s ease;}
+@keyframes panelUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.md-panel-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.md-panel-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:10px;}
+.md-panel-meta .mf{color:var(--text-2);}
+.md-panel-acts{display:flex;gap:8px;}
+.md-pbtn{font-family:'Sora',sans-serif;font-size:12px;padding:5px 12px;border-radius:6px;cursor:pointer;border:1px solid var(--border2);background:var(--surface2);color:var(--text-2);transition:all 0.15s;font-weight:500;}
+.md-pbtn:hover{color:var(--text);}
+.md-pbtn.run{background:var(--accent);border-color:var(--accent);color:#fff;}
+.md-pbtn.run:hover{opacity:0.9;}
+#md-ta{flex:1;background:var(--code-bg);color:var(--code-text);border:none;outline:none;resize:none;padding:20px 28px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;tab-size:2;letter-spacing:-0.2px;}
+#md-ta::placeholder{color:var(--surface3);}
+.md-hint-bar{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--surface3);padding:7px 28px;border-top:1px solid var(--border);flex-shrink:0;letter-spacing:0.1px;}
+
+/* VERSION BADGE */
+.version-pill{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;background:var(--surface3);color:var(--text-3);border:1px solid var(--border);margin-left:auto;}
+</style>
+</head>
+<body>
+
+<!-- SEARCH -->
+<div class="search-overlay" id="sOverlay" onclick="if(event.target===this)closeSearch()">
+  <div class="search-modal">
+    <div class="s-input-wrap">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5l3.5 3.5" stroke-linecap="round"/></svg>
+      <input type="text" id="search-input" placeholder="Search Lexel docs…" oninput="doSearch(this.value)" autocomplete="off">
+      <span class="s-esc">ESC</span>
+    </div>
+    <div class="s-results" id="sResults"></div>
+    <div class="s-footer">
+      <span class="s-hint"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span class="s-hint"><kbd>⏎</kbd> open</span>
+      <span class="s-hint"><kbd>ESC</kbd> close</span>
+      <span class="version-pill">v2.4</span>
+    </div>
+  </div>
+</div>
+
+<!-- MD EDITOR -->
+<button class="md-fab" onclick="toggleMd()"><span class="fab-dot"></span>Edit Markdown</button>
+<div class="md-panel" id="mdPanel">
+  <div class="md-panel-hdr">
+    <div class="md-panel-meta">📝 <span class="mf" id="mdFile">user-management/roles.md</span></div>
+    <div class="md-panel-acts">
+      <button class="md-pbtn run" onclick="runMd()">▶ Render</button>
+      <button class="md-pbtn" onclick="toggleMd()">✕</button>
+    </div>
+  </div>
+  <textarea id="md-ta" spellcheck="false" placeholder="Write Markdown here…"></textarea>
+  <div class="md-hint-bar"># h1 &nbsp; ## h2 &nbsp; **bold** &nbsp; `code` &nbsp; ```js…``` &nbsp; &gt; info &nbsp; &gt; [!warn] &nbsp; &gt; [!tip] &nbsp; | col | col |</div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo-zone">
+    <div class="logo-mark">L</div>
+    <div class="logo-name">Lexel</div>
+    <span class="logo-tag">Docs</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#" class="active">Help Center</a>
+    <a href="#">Guides</a>
+    <a href="#">API</a>
+    <a href="#">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search-trigger" onclick="openSearch()">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5l3.5 3.5" stroke-linecap="round"/></svg>
+      <span>Search docs…</span><kbd>⌘K</kbd>
+    </div>
+    <a href="#" class="cta-btn">Open Lexel ↗</a>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT NAV -->
+  <nav class="left-nav">
+    <div class="nav-group-label">Getting started</div>
+    <button class="nav-item" onclick="nav(this,'getting-started','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v1H2zM2 7h8v1H2zM2 11h10v1H2z"/></svg>Overview
+    </button>
+    <button class="nav-item" onclick="nav(this,'getting-started','quickstart')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><polygon points="3,2 13,8 3,14"/></svg>Quickstart
+    </button>
+    <div class="nav-sep"></div>
+    <div class="nav-group-label">Core features</div>
+    <button class="nav-item active" id="navUsers" onclick="nav(this,'user-management','roles')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-3.3 2.2-5 5-5h2c2.8 0 5 1.7 5 5H1z"/></svg>User management
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 4l4 4-4 4"/></svg>
+    </button>
+    <button class="nav-item" onclick="nav(this,'integrations','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="4" width="6" height="8" rx="1"/><rect x="9" y="4" width="6" height="8" rx="1"/><path d="M7 8h2"/></svg>Integrations
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 4l4 4-4 4"/></svg>
+    </button>
+    <button class="nav-item" onclick="nav(this,'reports','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><path d="M2 12h2V8H2zM6 12h2V4H6zM10 12h2V6h-2z"/></svg>Reports &amp; Analytics
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 4l4 4-4 4"/></svg>
+    </button>
+    <button class="nav-item" onclick="nav(this,'workflows','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><circle cx="3" cy="8" r="2"/><circle cx="13" cy="4" r="2"/><circle cx="13" cy="12" r="2"/><path d="M5 8h2l3-4M7 8h1l3 4"/></svg>Workflows
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 4l4 4-4 4"/></svg>
+    </button>
+    <div class="nav-sep"></div>
+    <div class="nav-group-label">Configuration</div>
+    <button class="nav-item" onclick="nav(this,'settings','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41"/></svg>Settings
+    </button>
+    <button class="nav-item" onclick="nav(this,'billing','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 7h14"/></svg>Billing &amp; Plans
+    </button>
+    <div class="nav-sep"></div>
+    <div class="nav-group-label">Developer</div>
+    <button class="nav-item" onclick="nav(this,'api','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4L1 8l4 4M11 4l4 4-4 4M9 2l-2 12"/></svg>API Reference
+    </button>
+    <button class="nav-item" onclick="nav(this,'webhooks','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1v6M11 4l-3 3-3-3M3 11h10"/></svg>Webhooks
+    </button>
+    <div class="nav-sep"></div>
+    <button class="nav-item" onclick="nav(this,'troubleshooting','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7"/><path d="M8 5v3M8 11v1"/></svg>Troubleshooting
+    </button>
+    <button class="nav-item" onclick="nav(this,'release-notes','overview')">
+      <svg class="ni" viewBox="0 0 16 16" fill="currentColor"><path d="M2 4h12v8H2zM5 2h6"/></svg>Release notes
+    </button>
+  </nav>
+
+  <!-- SUB PANE -->
+  <div class="sub-pane" id="subPane"></div>
+
+  <!-- CONTENT -->
+  <div class="content-wrap">
+    <main class="content-main" id="contentMain"></main>
+    <aside class="right-toc" id="rightToc"></aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script>
+// ── NAV DATA ──
+const NAV = {
+  'user-management':{label:'User management',icon:'👤',groups:[
+    {label:null,items:[{id:'overview',title:'Overview'},{id:'invite-users',title:'Invite users',badge:'popular'}]},
+    {label:'Permissions',items:[{id:'roles',title:'Roles & permissions'},{id:'custom-roles',title:'Custom roles'}]},
+    {label:'Authentication',items:[{id:'sso',title:'SSO / SAML',badge:'pro'},{id:'mfa',title:'MFA setup'},{id:'audit-logs',title:'Audit logs'}]},
+    {label:'Management',items:[{id:'deactivate',title:'Deactivate users'},{id:'export',title:'Export user data'}]},
+  ]},
+  'integrations':{label:'Integrations',icon:'🔌',groups:[
+    {label:null,items:[{id:'overview',title:'Overview'}]},
+    {label:'Popular',items:[{id:'slack',title:'Slack',badge:'popular'},{id:'salesforce',title:'Salesforce'},{id:'jira',title:'Jira'},{id:'zapier',title:'Zapier'}]},
+  ]},
+  'reports':{label:'Reports & Analytics',icon:'📊',groups:[{label:null,items:[{id:'overview',title:'Overview'},{id:'dashboards',title:'Dashboards'},{id:'exports',title:'Exporting reports'}]}]},
+  'workflows':{label:'Workflows',icon:'⚡',groups:[{label:null,items:[{id:'overview',title:'Overview'},{id:'triggers',title:'Triggers'},{id:'actions',title:'Actions'}]}]},
+  'settings':{label:'Settings',icon:'⚙️',groups:[{label:null,items:[{id:'overview',title:'Overview'}]}]},
+  'billing':{label:'Billing & Plans',icon:'💳',groups:[{label:null,items:[{id:'overview',title:'Overview'}]}]},
+  'api':{label:'API Reference',icon:'🔧',groups:[{label:null,items:[{id:'overview',title:'Overview'},{id:'authentication',title:'Authentication'},{id:'rate-limits',title:'Rate limits'}]}]},
+  'webhooks':{label:'Webhooks',icon:'🔗',groups:[{label:null,items:[{id:'overview',title:'Overview'}]}]},
+  'troubleshooting':{label:'Troubleshooting',icon:'ℹ️',groups:[{label:null,items:[{id:'overview',title:'Overview'}]}]},
+  'release-notes':{label:'Release notes',icon:'📋',groups:[{label:null,items:[{id:'overview',title:'Overview'}]}]},
+  'getting-started':{label:'Getting started',icon:'🚀',groups:[{label:null,items:[{id:'overview',title:'Overview'},{id:'quickstart',title:'Quickstart'}]}]},
+};
+
+// ── PAGES (Markdown) ──
+const PAGES = {
+'user-management/roles':{
+  section:'User management',title:'Roles & Permissions',badge:'User management',
+  lead:'Lexel uses role-based access control (RBAC) to define what each team member can see and do. Every user in your workspace is assigned at least one role.',
+  toc:['Overview','Built-in roles','Assigning roles','Using the API'],
+  prev:{label:'Invite users'},next:{label:'Custom roles'},
+  md:`
+## Overview
+
+Roles determine the level of access a user has across the Lexel platform. Roles **cascade** — a user with the \`Admin\` role can do everything an \`Editor\` and \`Viewer\` can do, plus more.
+
+> **Before you start** — Only workspace owners can create and assign roles. If you don't see the Roles tab, contact your workspace administrator.
+
+---
+
+## Built-in roles
+
+Lexel ships with three built-in roles that cover most team configurations. You can also create [custom roles](#) for more granular control.
+
+| Role | Best for | Access level |
+|------|----------|--------------|
+| **Admin** | IT managers, workspace owners | Full access — billing, members, settings |
+| **Editor** | Team leads, power users | Create, edit, delete content and manage workflows |
+| **Viewer** | Stakeholders, clients | Read-only access across all sections |
+
+---
+
+## Assigning roles
+
+Roles can be assigned when inviting a new user, or updated at any time from the Members settings page.
+
+1. Navigate to **Settings then Members** from the sidebar.
+2. Click on the member's name to open their profile panel.
+3. Use the **Role** dropdown to select Admin, Editor, or Viewer.
+4. Changes take effect immediately — no need to save.
+
+> [!warn] **Downgrading admins** — If you remove Admin access from the last admin in a workspace, you will be locked out of billing and member management. Lexel will warn you before this happens.
+
+---
+
+## Using the API
+
+You can also assign roles programmatically using the Lexel REST API.
+
+\`\`\`javascript
+const response = await lexel.members.updateRole({
+  userId: "usr_01h2xk9m",
+  role: "editor",
+  workspaceId: "ws_4x8zp2"
+});
+// Returns: { success: true, user: { role: "editor" } }
+\`\`\`
+
+> [!tip] **Tip** — Role changes via the API appear in the audit log within 10 seconds. Use \`lexel.audit.list()\` to verify.
+`},
+
+'user-management/invite-users':{
+  section:'User management',title:'Invite Users',badge:'User management',
+  lead:'Add new members to your Lexel workspace by sending them an email invitation. Invitations expire after 7 days.',
+  toc:['Sending invitations','Bulk invitations','Resend & revoke'],
+  prev:{label:'Overview'},next:{label:'Roles & permissions'},
+  md:`
+## Sending invitations
+
+Go to **Settings then Members then Invite** and enter an email address. You can assign a role before sending.
+
+1. Open **Settings** from the left sidebar.
+2. Click **Members**, then the **Invite** button in the top-right corner.
+3. Enter the recipient's email and choose a role from the dropdown.
+4. Click **Send invitation** — they'll receive a secure link by email.
+
+> Invitations expire after **7 days**. You can resend them from the Members page at any time.
+
+---
+
+## Bulk invitations
+
+You can invite up to **200 users at once** by uploading a CSV file.
+
+\`\`\`csv
+email,role
+alice@company.com,editor
+bob@company.com,viewer
+carol@company.com,admin
+\`\`\`
+
+> [!warn] **Headers required** — Make sure your CSV includes the header row or the import will fail with a validation error.
+
+---
+
+## Resend & revoke
+
+Pending invitations appear in the Members Pending tab. From there you can resend, revoke, or change the assigned role before the user accepts.
+
+\`\`\`javascript
+await lexel.invitations.resend({ invitationId: "inv_9kxm2p" });
+await lexel.invitations.revoke({ invitationId: "inv_9kxm2p" });
+\`\`\`
+
+> [!tip] **SSO workspaces** — Members who sign in via your identity provider are provisioned automatically. You do not need to send invitations for them.
+`},
+
+'user-management/overview':{
+  section:'User management',title:'User Management Overview',badge:'User management',
+  lead:'Everything you need to control who has access to Lexel, what they can do, and how they authenticate.',
+  toc:['Concepts','Key areas','Quick start'],
+  prev:null,next:{label:'Invite users'},
+  md:`
+## Concepts
+
+Lexel organises access around three core primitives:
+
+- **Workspaces** — your team's shared environment. All data lives inside a workspace.
+- **Members** — people with access. Each member has exactly one role per workspace.
+- **Roles** — define what a member can see and do. Roles are cumulative.
+
+---
+
+## Key areas
+
+| Section | What it covers |
+|---------|----------------|
+| [Invite users](#) | Email invitations, bulk CSV import, pending invites |
+| [Roles & permissions](#) | Built-in roles, permission matrix |
+| [Custom roles](#) | Build granular roles on Pro plan |
+| [SSO / SAML](#) | Connect Okta, Azure AD, Google Workspace |
+| [MFA setup](#) | Enforce multi-factor authentication workspace-wide |
+| [Audit logs](#) | Full history of member actions, exportable as CSV or JSON |
+
+---
+
+## Quick start
+
+1. Go to **Settings then Members**.
+2. Click **Invite** and enter their email address.
+3. Choose a role — start with **Editor** if unsure.
+4. They will receive an invite email and can join immediately.
+
+> [!tip] **Already using SSO?** — Members who authenticate via your identity provider are provisioned automatically on first login.
+`},
+
+'user-management/sso':{
+  section:'User management',title:'SSO / SAML',badge:'Pro feature',
+  lead:'Connect your identity provider to Lexel so your team can sign in with their existing credentials. Supports Okta, Azure AD, Google Workspace, and any SAML 2.0-compliant IdP.',
+  toc:['Supported providers','Setup steps','Attribute mapping','Testing SSO'],
+  prev:{label:'Custom roles'},next:{label:'MFA setup'},
+  md:`
+## Supported providers
+
+Lexel supports any **SAML 2.0**-compliant identity provider including Okta, Azure Active Directory, Google Workspace, OneLogin, Ping Identity, and JumpCloud.
+
+> [!tip] **OIDC support** — Lexel also supports OpenID Connect. Use the OAuth 2.0 endpoints in **Settings then Security then SSO**.
+
+---
+
+## Setup steps
+
+1. Navigate to **Settings then Security then SSO**.
+2. Copy the **ACS URL** and **Entity ID** shown on that page.
+3. In your identity provider, create a new SAML application and paste those values.
+4. Download the **IdP metadata XML** and upload it to Lexel.
+5. Click **Enable SSO** and test with a non-admin account before enforcing.
+
+\`\`\`
+ACS URL:    https://app.lexel.io/auth/saml/callback
+Entity ID:  https://app.lexel.io/auth/saml/metadata
+\`\`\`
+
+---
+
+## Attribute mapping
+
+| SAML Attribute | Lexel Field | Required |
+|----------------|-------------|----------|
+| email | User email | Yes |
+| firstName | Display name (first) | Recommended |
+| lastName | Display name (last) | Recommended |
+| role | Lexel role | Optional |
+
+> [!warn] **Default role** — If you do not map a role attribute, new SSO users default to **Viewer**.
+
+---
+
+## Testing SSO
+
+Keep SSO in **test mode** first. Open a private window and attempt login with a non-admin account. Once confirmed, switch to **Enforce SSO** to disable password login for all members.
+
+\`\`\`javascript
+const status = await lexel.sso.getStatus({ workspaceId: "ws_4x8zp2" });
+console.log(status.enabled, status.enforced, status.provider);
+\`\`\`
+`},
+
+'getting-started/quickstart':{
+  section:'Getting started',title:'Quickstart',badge:'Getting started',
+  lead:'Get Lexel set up for your team in under 10 minutes.',
+  toc:['Create a workspace','Invite your team','Your first workflow','Next steps'],
+  prev:{label:'Overview'},next:{label:'User management'},
+  md:`
+## Create a workspace
+
+A workspace is your team's shared home in Lexel.
+
+1. Go to [app.lexel.io](https://app.lexel.io) and sign up with your work email.
+2. Choose **Create a new workspace**.
+3. Give it a name and pick a subdomain like \`acme.lexel.io\`.
+4. Choose your plan — you can start on **Free** and upgrade later.
+
+> Your workspace subdomain **cannot be changed** after creation. Choose carefully.
+
+---
+
+## Invite your team
+
+1. Click **Settings then Members then Invite**.
+2. Enter email addresses separated by commas.
+3. Assign roles: **Editor** for most members, **Admin** for IT leads.
+4. Click **Send invitations**.
+
+> [!tip] **Large teams** — Use bulk CSV import to invite hundreds of people at once.
+
+---
+
+## Your first workflow
+
+\`\`\`yaml
+name: New user welcome
+trigger:
+  event: member.joined
+actions:
+  - type: send_email
+    template: welcome
+    to: "{{ member.email }}"
+  - type: create_task
+    title: "Onboard {{ member.name }}"
+    assignee: admin
+\`\`\`
+
+---
+
+## Next steps
+
+| Topic | Description |
+|-------|-------------|
+| [Roles & permissions](#) | Fine-tune who can see and do what |
+| [Integrations](#) | Connect Slack, Salesforce, and Jira |
+| [API Reference](#) | Build on top of Lexel programmatically |
+| [Reports & Analytics](#) | Track usage and team activity |
+`},
+
+'api/overview':{
+  section:'API Reference',title:'API Overview',badge:'Developer',
+  lead:'The Lexel REST API lets you build on top of your workspace — manage users, trigger workflows, pull reports, and more.',
+  toc:['Base URL','Authentication','Making requests','Rate limits'],
+  prev:null,next:{label:'Authentication'},
+  md:`
+## Base URL
+
+\`\`\`
+https://api.lexel.io/v1
+\`\`\`
+
+All requests and responses use \`application/json\`.
+
+---
+
+## Authentication
+
+Authenticate using an **API key** as a Bearer token.
+
+\`\`\`bash
+curl https://api.lexel.io/v1/members \\
+  -H "Authorization: Bearer lxk_live_4x8zp2abc123" \\
+  -H "Content-Type: application/json"
+\`\`\`
+
+> [!warn] **Never expose API keys** — Do not commit keys to source control or use them in client-side code.
+
+---
+
+## Making requests
+
+\`\`\`javascript
+const lexel = new LexelClient({ apiKey: process.env.LEXEL_API_KEY });
+
+const members = await lexel.members.list({ workspaceId: "ws_4x8zp2" });
+
+await lexel.members.updateRole({
+  userId: "usr_01h2xk9m",
+  role: "editor"
+});
+\`\`\`
+
+---
+
+## Rate limits
+
+| Plan | Requests / minute | Requests / day |
+|------|-------------------|----------------|
+| Free | 60 | 5,000 |
+| Pro | 300 | 50,000 |
+| Enterprise | Unlimited | Unlimited |
+
+> [!tip] **Exponential backoff** — Implement retry logic with exponential backoff to handle 429 errors gracefully.
+`},
+};
+
+function defaultPage(sec,pid){
+  const n=NAV[sec]; const label=n?n.label:sec;
+  const title=pid.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  return{section:label,title,badge:label,lead:`This article covers **${title}** in ${label}.`,toc:['Overview'],prev:null,next:null,
+    md:`## Coming soon\n\nThis page is under construction. Check back soon.\n`};
+}
+
+// ── STATE ──
+let curSec='user-management',curPage='roles';
+
+// ── MARKED ──
+function setupMarked(){
+  const r=new marked.Renderer();
+  r.heading=(text,level)=>{
+    const id=text.toLowerCase().replace(/[^\w]+/g,'-');
+    return `<h${level} id="${id}">${text}</h${level}>\n`;
+  };
+  r.code=(code,lang)=>{
+    const l=lang||'text';
+    const e=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return `<div class="code-block-wrap"><div class="code-header"><span class="code-lang">${l}</span><button class="code-copy" onclick="cpCode(this)">Copy</button></div><pre><code class="lang-${l}">${e}</code></pre></div>`;
+  };
+  r.blockquote=(q)=>{
+    if(q.includes('[!warn]')) return `<blockquote class="bq-warn"><p>${q.replace('[!warn]','').replace(/<\/?p>/g,'')}</p></blockquote>`;
+    if(q.includes('[!tip]'))  return `<blockquote class="bq-tip"><p>${q.replace('[!tip]','').replace(/<\/?p>/g,'')}</p></blockquote>`;
+    return `<blockquote><p>${q.replace(/<\/?p>/g,'')}</p></blockquote>`;
+  };
+  marked.setOptions({renderer:r,gfm:true,breaks:false});
+}
+
+// ── SUB PANE ──
+function renderSub(sec){
+  const d=NAV[sec]; if(!d){document.getElementById('subPane').innerHTML='';return;}
+  let h=`<div class="sub-title">${d.icon} <span>${d.label}</span></div>`;
+  d.groups.forEach(g=>{
+    if(g.label) h+=`<div class="sub-group">${g.label}</div>`;
+    g.items.forEach(item=>{
+      const a=(sec===curSec&&item.id===curPage);
+      const badge=item.badge?`<span class="si-badge ${item.badge}">${item.badge}</span>`:'';
+      h+=`<button class="sub-item${a?' active':''}" onclick="loadPage('${sec}','${item.id}')"><span class="si-dot"></span>${item.title}${badge}</button>`;
+    });
+  });
+  document.getElementById('subPane').innerHTML=h;
+}
+
+// ── CONTENT ──
+function renderContent(sec,pid){
+  const key=`${sec}/${pid}`;
+  const p=PAGES[key]||defaultPage(sec,pid);
+  document.getElementById('md-ta').value=(p.md||'').trim();
+  document.getElementById('mdFile').textContent=`${sec}/${pid}.md`;
+
+  const bc=`<div class="breadcrumb"><a href="#">Docs</a><span class="bsep">/</span><a href="#" onclick="nav(null,'${sec}','overview');return false;">${p.section}</a><span class="bsep">/</span><span>${p.title}</span></div>`;
+  const body=marked.parse(p.md||'');
+  let docNav='<div class="doc-nav">';
+  if(p.prev) docNav+=`<a class="doc-nav-btn prev" href="#"><div class="nd">Previous</div><div class="nt">${p.prev.label}</div></a>`;
+  else docNav+='<div style="flex:1"></div>';
+  if(p.next) docNav+=`<a class="doc-nav-btn next" href="#"><div class="nd">Next</div><div class="nt">${p.next.label}</div></a>`;
+  docNav+='</div>';
+  const fb=`<div class="feedback"><span>Was this page helpful?</span><button class="fb-btn" onclick="this.textContent='👍 Thanks!'">👍 Yes</button><button class="fb-btn" onclick="this.textContent='Thanks!'">👎 No</button></div>`;
+
+  const main=document.getElementById('contentMain');
+  main.innerHTML=`${bc}<div class="page-badge">${p.badge}</div><div class="md-body"><h1>${p.title}</h1><p class="doc-lead">${p.lead}</p>${body}</div>${fb}${docNav}`;
+  main.scrollTop=0;
+
+  const toc=document.getElementById('rightToc');
+  if(p.toc&&p.toc.length){
+    let th=`<div class="toc-label">On this page</div>`;
+    p.toc.forEach((t,i)=>{
+      const id=t.toLowerCase().replace(/[^\w]+/g,'-');
+      th+=`<a class="toc-link${i===0?' active':''}" href="#${id}" onclick="goToc('${id}',this);return false;">${t}</a>`;
+    });
+    toc.innerHTML=th;
+  } else toc.innerHTML='';
+}
+
+function goToc(id,el){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.toc-link').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function nav(btn,sec,pid){
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  curSec=sec; curPage=pid;
+  renderSub(sec); renderContent(sec,pid);
+}
+function loadPage(sec,pid){curSec=sec;curPage=pid;renderSub(sec);renderContent(sec,pid);}
+function cpCode(btn){
+  navigator.clipboard.writeText(btn.closest('.code-block-wrap').querySelector('code').innerText)
+    .then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',1800);});
+}
+function toggleMd(){document.getElementById('mdPanel').classList.toggle('open');}
+function runMd(){
+  const md=document.getElementById('md-ta').value;
+  const body=document.querySelector('.md-body');
+  if(!body) return;
+  const h1=body.querySelector('h1'),lead=body.querySelector('.doc-lead');
+  body.innerHTML='';
+  if(h1) body.appendChild(h1);
+  if(lead) body.appendChild(lead);
+  const d=document.createElement('div'); d.innerHTML=marked.parse(md); body.appendChild(d);
+}
+
+// ── SEARCH ──
+const IDX=[
+  {title:'Roles & Permissions',section:'User management',icon:'🛡️',snippet:'<mark>Role</mark>-based access control — Admin, Editor, and Viewer roles.',sec:'user-management',pid:'roles'},
+  {title:'Invite Users',section:'User management',icon:'📧',snippet:'Email invitations with a pre-selected role. Bulk CSV upload up to 200 users.',sec:'user-management',pid:'invite-users'},
+  {title:'SSO / SAML',section:'User management',icon:'🔐',snippet:'Connect Okta, Azure AD, or Google Workspace for single sign-on.',sec:'user-management',pid:'sso'},
+  {title:'Custom Roles',section:'User management',icon:'⚙️',snippet:'Build custom roles with granular permissions. Available on Pro and Enterprise.',sec:'user-management',pid:'custom-roles'},
+  {title:'MFA Setup',section:'User management',icon:'🔒',snippet:'Require multi-factor authentication for all workspace members or specific roles.',sec:'user-management',pid:'mfa'},
+  {title:'Audit Logs',section:'User management',icon:'📋',snippet:'Full history of member actions, exportable as CSV or JSON from Settings.',sec:'user-management',pid:'audit-logs'},
+  {title:'Quickstart',section:'Getting started',icon:'🚀',snippet:'Create a workspace, invite your team, and set up your first workflow in 10 minutes.',sec:'getting-started',pid:'quickstart'},
+  {title:'API Overview',section:'Developer',icon:'🔧',snippet:'REST API for managing users, triggering workflows, and pulling reports.',sec:'api',pid:'overview'},
+  {title:'Webhooks',section:'Developer',icon:'🔗',snippet:'Subscribe to Lexel events and receive real-time HTTP POST payloads.',sec:'webhooks',pid:'overview'},
+  {title:'Slack Integration',section:'Integrations',icon:'💬',snippet:'Connect Lexel to Slack to receive notifications and trigger actions.',sec:'integrations',pid:'slack'},
+  {title:'Dashboards',section:'Reports & Analytics',icon:'📊',snippet:'Build real-time dashboards with filters, chart types, and shareable links.',sec:'reports',pid:'dashboards'},
+  {title:'Billing & Plans',section:'Billing',icon:'💳',snippet:'Manage your subscription, view invoices, and change your plan at any time.',sec:'billing',pid:'overview'},
+];
+function openSearch(){
+  document.getElementById('sOverlay').classList.add('open');
+  document.getElementById('search-input').value='';
+  doSearch('');
+  setTimeout(()=>document.getElementById('search-input').focus(),40);
+}
+function closeSearch(){document.getElementById('sOverlay').classList.remove('open');}
+function doSearch(q){
+  const el=document.getElementById('sResults');
+  const ql=q.toLowerCase().trim();
+  if(!ql){el.innerHTML=`<div class="s-group">Popular pages</div>`+IDX.slice(0,5).map(mkRes).join('');return;}
+  const m=IDX.filter(r=>r.title.toLowerCase().includes(ql)||r.section.toLowerCase().includes(ql)||r.snippet.replace(/<[^>]+>/g,'').toLowerCase().includes(ql));
+  if(!m.length){el.innerHTML=`<div class="s-empty"><div class="s-empty-ico">🔍</div><p>No results for "<strong>${q}</strong>"</p></div>`;return;}
+  el.innerHTML=`<div class="s-group">${m.length} result${m.length!==1?'s':''}</div>`+m.map(mkRes).join('');
+}
+function mkRes(r){
+  return `<div class="s-result" onclick="goSearch('${r.sec}','${r.pid}')"><div class="s-result-ico">${r.icon}</div><div style="flex:1;min-width:0"><div class="s-result-title">${r.title}</div><div class="s-result-crumb">${r.section}</div><div class="s-result-snippet">${r.snippet}</div></div></div>`;
+}
+function goSearch(sec,pid){closeSearch();document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));curSec=sec;curPage=pid;renderSub(sec);renderContent(sec,pid);}
+
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openSearch();}
+  if(e.key==='Escape'){closeSearch();document.getElementById('mdPanel').classList.remove('open');}
+});
+
+setupMarked();
+renderSub('user-management');
+renderContent('user-management','roles');
+</script>
+</body>
+</html>
